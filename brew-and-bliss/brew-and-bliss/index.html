@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<!--
+  Brew & Bliss Café — index.html
+  Structure only: all styling lives in style.css, all behaviour in script.js.
+  Images are loaded from Unsplash (free to use). To use your own photos,
+  replace the src URLs with files from an /images folder.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brew & Bliss Café | Freshly Brewed Happiness in Every Cup</title>
+  <meta name="description" content="Brew & Bliss Café serves small-batch coffee, fresh bakes and all-day plates. Explore the menu, see today's offers and book a table online.">
+  <meta name="theme-color" content="#241510">
+
+  <!-- Emoji favicon (no extra file needed) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+
+  <!-- Fonts: Gloock (display) + Instrument Sans (body). Fallbacks are defined in style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Icon sprite: every icon on the page is referenced with <use href="#i-name"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-twitter" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="logo" href="#home" aria-label="Brew & Bliss Café, back to top">
+        <span class="logo__mark"><svg class="icon" aria-hidden="true"><use href="#i-coffee"/></svg></span>
+        <span class="logo__text">Brew &amp; Bliss</span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#home" class="is-active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#reservation" class="btn btn--primary btn--small">Book a Table</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <img class="hero__img"
+           src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1800&q=70"
+           alt="A cup of fresh coffee surrounded by roasted beans"
+           width="1800" height="1200" fetchpriority="high">
+
+      <div class="container hero__content">
+        <h1 class="hero__title" aria-label="Freshly Brewed Happiness in Every Cup">
+          <span class="line" aria-hidden="true"><span style="--i:0">Freshly Brewed</span></span>
+          <span class="line" aria-hidden="true"><span style="--i:1">Happiness in</span></span>
+          <span class="line" aria-hidden="true"><span style="--i:2">Every Cup</span></span>
+        </h1>
+        <p class="hero__lead">
+          A neighbourhood café where beans are roasted in small batches, pastries come out of the oven before sunrise, and nobody rushes your table.
+        </p>
+        <div class="hero__actions">
+          <a href="#menu" class="btn btn--primary">Explore Menu</a>
+          <a href="#reservation" class="btn btn--ghost">Book a Table</a>
+        </div>
+      </div>
+
+      <!-- Live open/closed status, filled in by script.js -->
+      <div class="container hero__foot">
+        <p class="status" id="openStatus" aria-live="polite"><span class="status__dot" aria-hidden="true"></span><span id="openStatusText">Checking opening hours…</span></p>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__media">
+          <figure class="about__img about__img--main">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=70"
+                 alt="Sunlit café interior with wooden tables and plants" loading="lazy" width="900" height="1100">
+          </figure>
+          <figure class="about__img about__img--small">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=70"
+                 alt="Barista pouring hot water over freshly ground coffee" loading="lazy" width="600" height="600">
+          </figure>
+        </div>
+
+        <div class="about__text">
+          <h2>A small café with a big respect for the bean</h2>
+          <p>
+            Brew &amp; Bliss started in 2014 as a single espresso machine and six wooden stools. Our founders wanted a place where good coffee was never hurried, and where the person next to you was likely to become a regular.
+          </p>
+          <p>
+            Today we still work the same way. We buy green beans directly from family-run farms, roast them in small batches each week, and grind to order. Milk comes from a local dairy, our bread and pastries are baked every morning, and the fruit on your plate was picked this week.
+          </p>
+          <ul class="facts">
+            <li><strong>Single-origin beans</strong> from farms we visit and pay fairly.</li>
+            <li><strong>Roasted weekly</strong> in our own roastery, never older than 10 days.</li>
+            <li><strong>Baked before 6 am</strong> using butter, real vanilla and seasonal fruit.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Why choose us -->
+      <div class="container why">
+        <h3 class="why__title">Why choose us?</h3>
+        <div class="why__grid">
+          <article class="why__item">
+            <svg class="icon" aria-hidden="true"><use href="#i-coffee"/></svg>
+            <h4>Barista-crafted drinks</h4>
+            <p>Every shot is dialled in daily, so your flat white tastes the same on a rainy Monday as on a sunny Saturday.</p>
+          </article>
+          <article class="why__item">
+            <svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>
+            <h4>Fresh, local ingredients</h4>
+            <p>We cook with what is in season and buy from growers within an hour's drive wherever we can.</p>
+          </article>
+          <article class="why__item">
+            <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+            <h4>A warm, unhurried room</h4>
+            <p>Soft lighting, free Wi-Fi and plenty of sockets. Stay for a quick cup or a whole afternoon.</p>
+          </article>
+          <article class="why__item">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <h4>Open early, open late</h4>
+            <p>Breakfast from 7:30 am and slow evenings until 10 pm at the weekend.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="section section--dark menu" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our menu</h2>
+          <p>Pick a category to see what is brewing and baking today.</p>
+        </div>
+
+        <!-- Filter buttons: script.js builds the cards and handles the clicks -->
+        <div class="filters" id="menuFilters" role="group" aria-label="Filter menu by category">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="hot" aria-pressed="false">Hot Coffee</button>
+          <button class="filter" type="button" data-filter="cold" aria-pressed="false">Cold Coffee</button>
+          <button class="filter" type="button" data-filter="tea" aria-pressed="false">Tea &amp; Beverages</button>
+          <button class="filter" type="button" data-filter="dessert" aria-pressed="false">Cakes &amp; Desserts</button>
+          <button class="filter" type="button" data-filter="snack" aria-pressed="false">Snacks</button>
+        </div>
+        <p class="menu__count" id="menuCount" aria-live="polite"></p>
+
+        <div class="menu__grid" id="menuGrid"></div>
+        <noscript><p class="menu__count">Please enable JavaScript to view the menu.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>Life at Brew &amp; Bliss</h2>
+          <p>A look at our rooms, our cups and the things that come out of our oven. Tap any photo to enlarge it.</p>
+        </div>
+
+        <div class="gallery__grid" id="galleryGrid">
+          <button class="g g--tall" type="button" data-caption="Our main room at golden hour">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=70" alt="Café interior with warm lighting and wooden furniture" loading="lazy" width="800" height="1000">
+            <span class="g__cap">Our main room at golden hour</span>
+          </button>
+          <button class="g" type="button" data-caption="Latte art, poured fresh">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=70" alt="Latte with heart-shaped milk art" loading="lazy" width="800" height="600">
+            <span class="g__cap">Latte art, poured fresh</span>
+          </button>
+          <button class="g g--wide" type="button" data-caption="Chocolate cake, baked this morning">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=70" alt="Slice of rich chocolate cake on a plate" loading="lazy" width="1000" height="600">
+            <span class="g__cap">Chocolate cake, baked this morning</span>
+          </button>
+          <button class="g" type="button" data-caption="Flaky butter croissants">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=70" alt="Golden butter croissants" loading="lazy" width="800" height="600">
+            <span class="g__cap">Flaky butter croissants</span>
+          </button>
+          <button class="g" type="button" data-caption="A quiet corner for reading">
+            <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=800&q=70" alt="Cosy café corner with a window seat" loading="lazy" width="800" height="600">
+            <span class="g__cap">A quiet corner for reading</span>
+          </button>
+          <button class="g g--tall" type="button" data-caption="Fresh cheesecake with berries">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=70" alt="Dessert plated with fresh berries" loading="lazy" width="800" height="1000">
+            <span class="g__cap">Fresh cheesecake with berries</span>
+          </button>
+          <button class="g" type="button" data-caption="Single-origin pour-over">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=70" alt="Cup of black coffee on a wooden table" loading="lazy" width="800" height="600">
+            <span class="g__cap">Single-origin pour-over</span>
+          </button>
+          <button class="g" type="button" data-caption="Glazed donuts, still warm">
+            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=70" alt="Tray of glazed donuts" loading="lazy" width="800" height="600">
+            <span class="g__cap">Glazed donuts, still warm</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SPECIAL OFFERS ============ -->
+    <section class="section section--roast offers" id="offers">
+      <div class="container">
+        <div class="offers__banner">
+          <div class="offers__banner-text">
+            <h2>Weekend brunch for two, $24</h2>
+            <p>Two handcrafted drinks, two plates from our brunch list and one shared dessert. Available Saturday and Sunday until 2 pm.</p>
+            <button class="btn btn--primary" type="button" id="viewOffersBtn">View Offers</button>
+          </div>
+        </div>
+
+        <h3 class="offers__sub">Daily offers</h3>
+        <div class="offers__grid" id="dailyOffers">
+          <article class="offer" data-days="1,2,3,4,5">
+            <p class="offer__when">Weekdays, 7:30 to 10:30 am</p>
+            <h4>Early Bird</h4>
+            <p>Any hot coffee with a butter croissant for $6.50.</p>
+          </article>
+          <article class="offer" data-days="1">
+            <p class="offer__when">Mondays</p>
+            <h4>Cold Brew Reset</h4>
+            <p>20% off every cold coffee, all day.</p>
+          </article>
+          <article class="offer" data-days="3">
+            <p class="offer__when">Wednesdays</p>
+            <h4>Chai Wednesday</h4>
+            <p>Buy any tea or chai and get a fresh cookie free.</p>
+          </article>
+          <article class="offer" data-days="5">
+            <p class="offer__when">Fridays</p>
+            <h4>Friday Slice</h4>
+            <p>Any slice of cake with any coffee for $9.</p>
+          </article>
+        </div>
+
+        <h3 class="offers__sub">Combo deals</h3>
+        <div class="combos">
+          <article class="combo">
+            <p class="combo__price">$11</p>
+            <div>
+              <h4>Study Break</h4>
+              <p>Any coffee, a brownie and a refill of filter coffee.</p>
+            </div>
+          </article>
+          <article class="combo">
+            <p class="combo__price">$16</p>
+            <div>
+              <h4>Lunch Pair</h4>
+              <p>Any panini or toast with a cold drink and a side of fruit.</p>
+            </div>
+          </article>
+          <article class="combo">
+            <p class="combo__price">$30</p>
+            <div>
+              <h4>Friends' Table</h4>
+              <p>Four drinks of your choice and a whole cake to share.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TABLE RESERVATION ============ -->
+    <section class="section reservation" id="reservation">
+      <div class="container reservation__grid">
+
+        <div class="reservation__info">
+          <h2>Book a table</h2>
+          <p>Reserve a spot for brunch, a catch-up or a quiet evening. Tables are held for 15 minutes after your booking time.</p>
+          <dl class="hours">
+            <div><dt>Monday to Friday</dt><dd>7:30 am to 9:00 pm</dd></div>
+            <div><dt>Saturday and Sunday</dt><dd>8:00 am to 10:00 pm</dd></div>
+          </dl>
+          <p class="note">The last booking is one hour before closing. For groups of more than 12, please call us.</p>
+        </div>
+
+        <div class="card-form">
+          <form id="reservationForm" novalidate>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="resName">Full name</label>
+                <input type="text" id="resName" name="name" autocomplete="name" placeholder="Priya Sharma" required>
+                <p class="field__error" id="resName-error"></p>
+              </div>
+              <div class="field">
+                <label for="resEmail">Email address</label>
+                <input type="email" id="resEmail" name="email" autocomplete="email" placeholder="you@example.com" required>
+                <p class="field__error" id="resEmail-error"></p>
+              </div>
+              <div class="field">
+                <label for="resPhone">Phone number</label>
+                <input type="tel" id="resPhone" name="phone" autocomplete="tel" placeholder="+1 555 010 2030" required>
+                <p class="field__error" id="resPhone-error"></p>
+              </div>
+              <div class="field">
+                <label for="resDate">Reservation date</label>
+                <input type="date" id="resDate" name="date" required>
+                <p class="field__error" id="resDate-error"></p>
+              </div>
+              <div class="field">
+                <label for="resTime">Reservation time</label>
+                <input type="time" id="resTime" name="time" step="900" required>
+                <p class="field__error" id="resTime-error"></p>
+              </div>
+              <div class="field field--full">
+                <label for="resGuests">Number of guests</label>
+                <select id="resGuests" name="guests" required>
+                  <option value="">Select guests</option>
+                  <option value="1">1 guest</option><option value="2">2 guests</option>
+                  <option value="3">3 guests</option><option value="4">4 guests</option>
+                  <option value="5">5 guests</option><option value="6">6 guests</option>
+                  <option value="7">7 guests</option><option value="8">8 guests</option>
+                  <option value="9">9 guests</option><option value="10">10 guests</option>
+                  <option value="11">11 guests</option><option value="12">12 guests</option>
+                </select>
+                <p class="field__error" id="resGuests-error"></p>
+              </div>
+            </div>
+            <button class="btn btn--dark btn--block" type="submit">Reserve my table</button>
+          </form>
+
+          <!-- Shown by script.js after a successful booking -->
+          <div class="confirm" id="bookingConfirm" hidden tabindex="-1">
+            <div class="confirm__tick" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><use href="#i-check"/></svg>
+            </div>
+            <h3>You're booked in, <span id="confName"></span></h3>
+            <p>We've saved a table for <strong id="confGuests"></strong> on <strong id="confDate"></strong> at <strong id="confTime"></strong>.</p>
+            <p class="confirm__ref">Booking reference <strong id="confRef"></strong></p>
+            <p class="confirm__small">Please show this reference when you arrive. To change your booking, call us on +1 (555) 010-2030.</p>
+            <button class="btn btn--dark" type="button" id="newBooking">Make another booking</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section--beige contact" id="contact">
+      <div class="container contact__grid">
+
+        <div class="contact__info">
+          <h2>Visit or get in touch</h2>
+          <p>Drop in, call ahead or send us a message. We usually reply within a day.</p>
+
+          <ul class="contact__list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>12 Maple Street, Old Town Square<br>Your City, 10001</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+15550102030">+1 (555) 010-2030</a></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:hello@brewandbliss.cafe">hello@brewandbliss.cafe</a></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Mon to Fri 7:30 am to 9 pm<br>Sat and Sun 8 am to 10 pm</span></li>
+          </ul>
+
+          <div class="socials" aria-label="Social media">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Brew & Bliss on Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Brew & Bliss on Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+            <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Brew & Bliss on Twitter"><svg class="icon" aria-hidden="true"><use href="#i-twitter"/></svg></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="Brew & Bliss on YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+          </div>
+        </div>
+
+        <div class="card-form">
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="ctName">Name</label>
+                <input type="text" id="ctName" name="name" autocomplete="name" required>
+                <p class="field__error" id="ctName-error"></p>
+              </div>
+              <div class="field field--full">
+                <label for="ctEmail">Email</label>
+                <input type="email" id="ctEmail" name="email" autocomplete="email" required>
+                <p class="field__error" id="ctEmail-error"></p>
+              </div>
+              <div class="field field--full">
+                <label for="ctMessage">Message</label>
+                <textarea id="ctMessage" name="message" rows="5" required></textarea>
+                <p class="field__error" id="ctMessage-error"></p>
+              </div>
+            </div>
+            <button class="btn btn--dark btn--block" type="submit">Send message</button>
+            <p class="form-success" id="contactSuccess" role="status" hidden></p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="logo" href="#home" aria-label="Back to top">
+        <span class="logo__mark"><svg class="icon" aria-hidden="true"><use href="#i-coffee"/></svg></span>
+        <span class="logo__text">Brew &amp; Bliss</span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#offers">Offers</a>
+        <a href="#reservation">Book a Table</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="footer__copy">&copy; <span id="year">2026</span> Brew &amp; Bliss Café. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ============ BACK TO TOP ============ -->
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
+  </button>
+
+  <!-- ============ OFFERS DIALOG ============ -->
+  <dialog class="dialog" id="offersDialog" aria-labelledby="offersTitle">
+    <div class="dialog__head">
+      <h2 id="offersTitle">All current offers</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close offers"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <ul class="dialog__list">
+      <li><strong>Early Bird</strong> Weekdays 7:30 to 10:30 am. Any hot coffee with a butter croissant for $6.50.</li>
+      <li><strong>Cold Brew Reset</strong> Mondays. 20% off every cold coffee.</li>
+      <li><strong>Chai Wednesday</strong> Wednesdays. Free cookie with any tea or chai.</li>
+      <li><strong>Friday Slice</strong> Fridays. Any cake slice with any coffee for $9.</li>
+      <li><strong>Weekend Brunch for Two</strong> Sat and Sun until 2 pm. $24 for two drinks, two plates and a dessert.</li>
+      <li><strong>Study Break</strong> $11. Coffee, brownie and a filter refill.</li>
+      <li><strong>Lunch Pair</strong> $16. Panini or toast, cold drink and fruit.</li>
+      <li><strong>Friends' Table</strong> $30. Four drinks and a whole cake.</li>
+    </ul>
+    <p class="dialog__note">Offers cannot be combined and are valid for dine-in only. Mention the offer when you order.</p>
+    <a class="btn btn--dark" href="#reservation" data-close>Book a table</a>
+  </dialog>
+
+  <!-- ============ GALLERY LIGHTBOX ============ -->
+  <dialog class="dialog dialog--lightbox" id="lightbox" aria-label="Photo viewer">
+    <button class="icon-btn lightbox__close" type="button" data-close aria-label="Close photo"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <button class="icon-btn lightbox__nav lightbox__nav--prev" type="button" id="lbPrev" aria-label="Previous photo"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+    <figure>
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="icon-btn lightbox__nav lightbox__nav--next" type="button" id="lbNext" aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </dialog>
+
+</body>
+</html>
